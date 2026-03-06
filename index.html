@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vache Taureau Entreprise</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f4f7;
+text-align:center;
+padding:40px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+width:500px;
+margin:auto;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+button{
+padding:8px 15px;
+margin:5px;
+cursor:pointer;
+}
+
+#game{
+display:none;
+}
+
+#log{
+margin-top:20px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🐄 Vache Taureau Online</h2>
+
+<div id="login">
+
+<input id="name" placeholder="Votre nom">
+<button onclick="login()">Entrer</button>
+
+</div>
+
+<h3>Utilisateurs connectés</h3>
+
+<ul id="users"></ul>
+
+<div id="game">
+
+<h3>Proposition</h3>
+
+<input id="proposal">
+<button onclick="sendProposal()">Envoyer</button>
+
+<h3>Réponse</h3>
+
+<input id="response" placeholder="0, VV, VT, TT, OK">
+<button onclick="sendResponse()">Envoyer</button>
+
+<div id="log"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let myName="";
+let opponent=null;
+
+function login(){
+
+myName=document.getElementById("name").value;
+
+localStorage.setItem("player",myName);
+
+addUser(myName);
+
+loadUsers();
+
+}
+
+function addUser(name){
+
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+
+if(!users.includes(name)) users.push(name);
+
+localStorage.setItem("users",JSON.stringify(users));
+
+}
+
+function loadUsers(){
+
+let users=JSON.parse(localStorage.getItem("users")||"[]");
+
+let ul=document.getElementById("users");
+
+ul.innerHTML="";
+
+users.forEach(u=>{
+
+if(u===myName) return;
+
+let li=document.createElement("li");
+
+li.innerHTML=u+" <button onclick='invite(\""+u+"\")'>Inviter</button>";
+
+ul.appendChild(li);
+
+});
+
+}
+
+function invite(user){
+
+if(confirm("Inviter "+user+" ?")){
+
+opponent=user;
+
+document.getElementById("game").style.display="block";
+
+log("Partie démarrée avec "+user);
+
+}
+
+}
+
+function sendProposal(){
+
+let value=document.getElementById("proposal").value;
+
+log("Proposition envoyée : "+value);
+
+}
+
+function sendResponse(){
+
+let value=document.getElementById("response").value;
+
+log("Réponse : "+value);
+
+}
+
+function log(text){
+
+let div=document.getElementById("log");
+
+div.innerHTML+="<p>"+text+"</p>";
+
+}
+
+</script>
+
+</body>
+</html>
